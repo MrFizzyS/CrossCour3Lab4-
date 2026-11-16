@@ -15,21 +15,15 @@ import com.example.myapplication.navigation.OnboardingRoute
 import com.example.myapplication.ui.main.MainViewModel
 import com.example.myapplication.ui.theme.AppTheme
 import com.example.myapplication.ui.theme.LocalPaper
-import eu.anifantakis.lib.ksafe.KSafe
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.dsl.koinConfiguration
-import org.koin.dsl.module
 
 @Composable
-fun App(ksafe: KSafe? = null) {
-    val secureStore = remember(ksafe) { ksafe ?: createPlatformKSafe() }
-
+fun App() {
     KoinApplication(
-        configuration = koinConfiguration(declaration = {
-            modules(appModule, module { single { secureStore } })
-        }),
+        configuration = koinConfiguration(declaration = { modules(appModule) }),
         content = {
             val appSettings = koinInject<AppSettings>()
             val mainViewModel = koinViewModel<MainViewModel>()
@@ -39,7 +33,6 @@ fun App(ksafe: KSafe? = null) {
             AppTheme(darkTheme = darkTheme) {
                 val isAuthorized = mainState.isAuthorized
                 if (isAuthorized == null) {
-                    // Перевірка ще триває: порожній «стіл» замість миготіння екрана входу
                     Box(Modifier.fillMaxSize().background(LocalPaper.current.desk))
                 } else {
                     val startRoute = when {

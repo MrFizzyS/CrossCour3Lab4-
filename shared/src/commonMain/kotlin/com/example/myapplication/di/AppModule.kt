@@ -23,6 +23,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val appModule = module {
+    includes(platformModule())
     single<Settings> { Settings() }
     single { AppSettings(get()) }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }

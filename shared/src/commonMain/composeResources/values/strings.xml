@@ -44,4 +44,5 @@
     <string name="home_open_tasks">Open my tasks</string>
     <string name="logout">Sign out</string>
     <string name="back_home">Home</string>
+    <string name="auth_tagline">Plan your day, one task at a time</string>
 </resources>

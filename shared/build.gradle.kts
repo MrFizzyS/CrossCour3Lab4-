@@ -84,6 +84,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.ktor.client.auth)
             api(libs.ksafe)
+            implementation(libs.jetbrains.material3.adaptive)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

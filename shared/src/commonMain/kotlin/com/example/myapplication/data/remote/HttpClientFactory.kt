@@ -16,6 +16,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import io.ktor.http.encodedPath
 
 const val BASE_URL = "https://dummyjson.com"
 private val log = Logger.withTag("Auth")
@@ -24,6 +25,8 @@ private val appJson = Json {
     ignoreUnknownKeys = true
     encodeDefaults = true
 }
+
+private val publicPaths = setOf("/auth/login", "/auth/refresh")
 
 fun createPlainClient(): HttpClient = HttpClient {
     expectSuccess = true
@@ -61,7 +64,10 @@ fun createAuthClient(tokenStorage: TokenStorage): HttpClient = HttpClient {
                     null
                 }
             }
-            sendWithoutRequest { request -> request.url.host == "dummyjson.com" }
+            sendWithoutRequest { request ->
+                request.url.host == "dummyjson.com" &&
+                        request.url.encodedPath !in publicPaths
+            }
         }
     }
 }

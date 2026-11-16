@@ -44,4 +44,5 @@
     <string name="home_open_tasks">Мої завдання</string>
     <string name="logout">Вийти</string>
     <string name="back_home">На головну</string>
+    <string name="auth_tagline">Плануйте день, завдання за завданням</string>
 </resources>
