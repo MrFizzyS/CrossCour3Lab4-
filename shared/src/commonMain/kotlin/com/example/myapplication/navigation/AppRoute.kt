@@ -7,4 +7,3 @@ import kotlinx.serialization.Serializable
 @Serializable data object OnboardingRoute : AppRoute
 @Serializable data object AuthRoute : AppRoute
 @Serializable data object HomeRoute : AppRoute
-@Serializable data object TodosRoute : AppRoute

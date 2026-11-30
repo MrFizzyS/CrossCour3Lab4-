@@ -45,4 +45,15 @@
     <string name="logout">Sign out</string>
     <string name="back_home">Home</string>
     <string name="auth_tagline">Plan your day, one task at a time</string>
+    <string name="refresh">Refresh</string>
+    <string name="load_error">Failed to load tasks</string>
+    <string name="select_task">Select a task</string>
+    <string name="back_to_list">Back to list</string>
+    <string name="task_done">Completed</string>
+    <string name="task_open">Not completed yet</string>
+    <string name="task_number">Task #%1$d</string>
+    <string name="task_user">User #%1$d</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="mark_open">Mark as not done</string>
+    <string name="delete_task">Delete</string>
 </resources>

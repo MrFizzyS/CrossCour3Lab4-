@@ -45,4 +45,15 @@
     <string name="logout">Вийти</string>
     <string name="back_home">На головну</string>
     <string name="auth_tagline">Плануйте день, завдання за завданням</string>
+    <string name="refresh">Оновити</string>
+    <string name="load_error">Не вдалося завантажити завдання</string>
+    <string name="select_task">Виберіть завдання</string>
+    <string name="back_to_list">До списку</string>
+    <string name="task_done">Виконано</string>
+    <string name="task_open">Ще не виконано</string>
+    <string name="task_number">Завдання №%1$d</string>
+    <string name="task_user">Користувач №%1$d</string>
+    <string name="mark_done">Позначити виконаним</string>
+    <string name="mark_open">Позначити невиконаним</string>
+    <string name="delete_task">Видалити</string>
 </resources>

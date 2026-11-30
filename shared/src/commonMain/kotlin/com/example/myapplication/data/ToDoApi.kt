@@ -5,11 +5,13 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 class TodoApi(
     private val client: HttpClient = HttpClient {
+        expectSuccess = true
         install(ContentNegotiation) {
             json(Json { ignoreUnknownKeys = true })
         }
@@ -22,5 +24,14 @@ class TodoApi(
         val response: TodosResponse = client.get("https://dummyjson.com/todos?limit=20").body()
         log.i { "Loaded ${response.todos.size} todos" }
         return response.todos
+    }
+
+    /** Одна сторінка: limit це розмір сторінки, skip це зсув від початку. */
+    suspend fun getTodosPage(limit: Int, skip: Int): TodosResponse {
+        log.i { "Loading todos page: limit=$limit, skip=$skip" }
+        return client.get("https://dummyjson.com/todos") {
+            parameter("limit", limit)
+            parameter("skip", skip)
+        }.body()
     }
 }

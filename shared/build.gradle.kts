@@ -85,6 +85,10 @@ kotlin {
             implementation(libs.ktor.client.auth)
             api(libs.ksafe)
             implementation(libs.jetbrains.material3.adaptive)
+            implementation(libs.androidx.paging.common)
+            implementation(libs.androidx.paging.compose)
+            implementation(libs.jetbrains.material3.adaptive.layout)
+            implementation(libs.jetbrains.material3.adaptive.navigation)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
