@@ -12,6 +12,10 @@ data class UserEntity(
     @ColumnInfo(defaultValue = "Unknown") val displayName: String = "Unknown"
 )
 
+object TodoStatus {
+    const val OPEN = "OPEN"
+    const val DONE = "DONE"
+}
 @Entity(
     tableName = "todos",
     foreignKeys = [
@@ -27,7 +31,7 @@ data class UserEntity(
 data class TodoEntity(
     @PrimaryKey val id: Int,
     val title: String,
-    val completed: Boolean,
+    val status: String,
     val userId: Int
 )
 

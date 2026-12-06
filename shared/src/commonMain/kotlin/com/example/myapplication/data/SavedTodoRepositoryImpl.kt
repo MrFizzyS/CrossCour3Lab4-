@@ -8,6 +8,7 @@ import com.example.myapplication.data.local.UserEntity
 import com.example.myapplication.domain.SavedTodoRepository
 import com.example.myapplication.domain.model.SavedTodo
 import com.example.myapplication.domain.model.UserTodos
+import com.example.myapplication.data.local.TodoStatus
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.flow.Flow
@@ -39,12 +40,20 @@ class SavedTodoRepositoryImpl(db: AppDatabase) : SavedTodoRepository {
             users.deleteOrphans()
         } else {
             users.insert(UserEntity(todo.userId))
-            todos.insert(TodoEntity(todo.id, todo.todo, todo.completed, todo.userId))
+            todos.insert(
+                TodoEntity(
+                    id = todo.id,
+                    title = todo.todo,
+                    status = if (todo.completed) TodoStatus.DONE else TodoStatus.OPEN,
+                    userId = todo.userId
+                )
+            )
             metas.insert(TodoMetaEntity(todo.id, Clock.System.now().toEpochMilliseconds()))
         }
     }
 
-    private fun TodoEntity.toDomain() = Todo(id = id, todo = title, completed = completed, userId = userId)
+    private fun TodoEntity.toDomain() =
+        Todo(id = id, todo = title, completed = status == TodoStatus.DONE, userId = userId)
 
     private fun TodoWithMeta.toDomain() = SavedTodo(todo.toDomain(), meta?.savedAt ?: 0L)
 }
