@@ -14,6 +14,8 @@ import com.example.myapplication.domain.model.AuthException
 import com.example.myapplication.domain.usecase.GetProfileUseCase
 import com.example.myapplication.domain.usecase.GetTodosPageUseCase
 import com.example.myapplication.domain.usecase.LogoutUseCase
+import com.example.myapplication.domain.usecase.ObserveSavedTodoIdsUseCase
+import com.example.myapplication.domain.usecase.ToggleSavedTodoUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -32,7 +34,9 @@ private data class TodoEdits(
 class HomeViewModel(
     private val getProfile: GetProfileUseCase,
     private val logout: LogoutUseCase,
-    getTodosPage: GetTodosPageUseCase
+    getTodosPage: GetTodosPageUseCase,
+    observeSavedTodoIds: ObserveSavedTodoIdsUseCase,
+    private val toggleSavedTodo: ToggleSavedTodoUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeState())
@@ -59,6 +63,12 @@ class HomeViewModel(
         paging
             .filter { it.id !in e.deleted }
             .map { it.copy(completed = e.completed[it.id] ?: it.completed) }
+    }
+    val savedIds: StateFlow<Set<Int>> = observeSavedTodoIds()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    fun onToggleSaved(todo: Todo) {
+        viewModelScope.launch { toggleSavedTodo(todo) }
     }
 
     init { loadProfile() }

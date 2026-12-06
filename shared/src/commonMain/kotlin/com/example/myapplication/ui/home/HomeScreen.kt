@@ -35,6 +35,7 @@ fun HomeScreen(
     val windowSize = rememberWindowSize()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val todos = viewModel.todos.collectAsLazyPagingItems()
+    val savedIds by viewModel.savedIds.collectAsStateWithLifecycle()
     var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(Unit) {
@@ -52,6 +53,8 @@ fun HomeScreen(
             todos = todos,
             displayName = state.displayName,
             selectedId = selectedId,
+            savedIds = savedIds,
+            onToggleSaved = viewModel::onToggleSaved,
             darkTheme = darkTheme,
             onDarkThemeChange = onDarkThemeChange,
             onShowOnboarding = onShowOnboarding,
@@ -96,6 +99,8 @@ private fun TodoListPane(
     todos: LazyPagingItems<Todo>,
     displayName: String?,
     selectedId: Int?,
+    savedIds: Set<Int>,
+    onToggleSaved: (Todo) -> Unit,
     darkTheme: Boolean,
     onDarkThemeChange: (Boolean) -> Unit,
     onShowOnboarding: () -> Unit,
@@ -187,6 +192,8 @@ private fun TodoListPane(
                                 TodoListItem(
                                     todo = todo,
                                     selected = todo.id == selectedId,
+                                    isSaved = todo.id in savedIds,
+                                    onToggleSaved = { onToggleSaved(todo) },
                                     onClick = { onSelect(todo.id) },
                                     onToggle = { onToggle(todo) },
                                     onDelete = { onDelete(todo.id) },

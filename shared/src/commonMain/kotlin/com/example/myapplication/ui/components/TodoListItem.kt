@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.myapplication.data.Todo
 import com.example.myapplication.generated.resources.*
 import com.example.myapplication.ui.theme.LocalPaper
@@ -25,8 +26,10 @@ import org.jetbrains.compose.resources.stringResource
 fun TodoListItem(
     todo: Todo,
     selected: Boolean,
+    isSaved: Boolean,
     onClick: () -> Unit,
     onToggle: () -> Unit,
+    onToggleSaved: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -97,8 +100,15 @@ fun TodoListItem(
                     color = paper.ink,
                     textDecoration = if (todo.completed) TextDecoration.LineThrough else null
                 )
-                TextButton(onClick = onDelete) {
-                    Text("✕", color = paper.ink.copy(alpha = 0.6f))
+                Box(
+                    Modifier.size(44.dp).clickable(onClick = onToggleSaved),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (isSaved) "★" else "☆",
+                        color = if (isSaved) paper.margin else paper.ink.copy(alpha = 0.7f),
+                        fontSize = 24.sp
+                    )
                 }
             }
             HorizontalDivider(color = paper.rule)

@@ -56,4 +56,11 @@
     <string name="mark_done">Позначити виконаним</string>
     <string name="mark_open">Позначити невиконаним</string>
     <string name="delete_task">Видалити</string>
+    <string name="tab_network">Мережа</string>
+    <string name="tab_database">База даних</string>
+    <string name="saved_title">Збережено в базі</string>
+    <string name="saved_all">Усі</string>
+    <string name="saved_by_user">За користувачами</string>
+    <string name="saved_empty">Поки нічого не збережено. Натисніть ☆ біля завдання</string>
+    <string name="saved_at">Збережено: %1$s</string>
 </resources>

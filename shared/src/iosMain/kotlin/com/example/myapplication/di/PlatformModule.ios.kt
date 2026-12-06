@@ -3,7 +3,11 @@ package com.example.myapplication.di
 import eu.anifantakis.lib.ksafe.KSafe
 import org.koin.core.module.Module
 import org.koin.dsl.module
+import com.example.myapplication.data.local.AppDatabase
+import com.example.myapplication.data.local.getDatabaseBuilder
+import com.example.myapplication.data.local.getRoomDatabase
 
 actual fun platformModule(): Module = module {
     single { KSafe() }
+    single<AppDatabase> { getRoomDatabase(getDatabaseBuilder()) }
 }

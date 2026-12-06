@@ -9,7 +9,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.example.myapplication.ui.auth.AuthScreen
-import com.example.myapplication.ui.home.HomeScreen
+import com.example.myapplication.ui.home.HomeShell
 import com.example.myapplication.ui.onboarding.OnboardingScreen
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -49,7 +49,7 @@ fun AppNavigation(
                 AuthScreen(onAuthorized = { backStack.replaceWith(HomeRoute) })
             }
             entry<HomeRoute> {
-                HomeScreen(
+                HomeShell(
                     darkTheme = darkTheme,
                     onDarkThemeChange = onDarkThemeChange,
                     onShowOnboarding = {

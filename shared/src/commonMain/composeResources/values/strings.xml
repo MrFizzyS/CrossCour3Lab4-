@@ -56,4 +56,11 @@
     <string name="mark_done">Mark as done</string>
     <string name="mark_open">Mark as not done</string>
     <string name="delete_task">Delete</string>
+    <string name="tab_network">Network</string>
+    <string name="tab_database">Database</string>
+    <string name="saved_title">Saved in database</string>
+    <string name="saved_all">All</string>
+    <string name="saved_by_user">By user</string>
+    <string name="saved_empty">Nothing saved yet. Tap ☆ next to a task</string>
+    <string name="saved_at">Saved: %1$s</string>
 </resources>

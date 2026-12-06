@@ -17,6 +17,9 @@ import com.example.myapplication.ui.home.HomeViewModel
 import com.example.myapplication.ui.main.MainViewModel
 import com.example.myapplication.ui.onboarding.OnboardingViewModel
 import com.example.myapplication.ui.todos.TodoViewModel
+import com.example.myapplication.ui.saved.SavedViewModel
+import com.example.myapplication.data.SavedTodoRepositoryImpl
+import com.example.myapplication.domain.SavedTodoRepository
 import com.example.myapplication.data.TodoRepositoryImpl
 import com.example.myapplication.domain.TodoRepository
 import com.russhwolf.settings.Settings
@@ -31,6 +34,7 @@ val appModule = module {
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
     single { TodoApi() }
     single<TodoRepository> { TodoRepositoryImpl(get()) }
+    single<SavedTodoRepository> { SavedTodoRepositoryImpl(get()) }
 
     single<TokenStorage> { KSafeTokenStorage(get()) }
     single(named("plain")) { createPlainClient() }
@@ -48,10 +52,15 @@ val appModule = module {
     factory { IsUserAuthorizedUseCase(get()) }
     factory { GetProfileUseCase(get()) }
     factory { GetTodosPageUseCase(get()) }
+    factory { ObserveSavedTodoIdsUseCase(get()) }
+    factory { ObserveSavedTodosUseCase(get()) }
+    factory { ObserveUsersWithTodosUseCase(get()) }
+    factory { ToggleSavedTodoUseCase(get()) }
 
     viewModel { MainViewModel(get(), get(), get()) }
     viewModel { OnboardingViewModel(get()) }
     viewModel { AuthViewModel(get(), get(), get()) }
-    viewModel { HomeViewModel(get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
+    viewModel { SavedViewModel(get(), get(), get()) }
     viewModel { TodoViewModel(get()) }
 }
