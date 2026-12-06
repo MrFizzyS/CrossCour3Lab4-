@@ -4,10 +4,12 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
+import androidx.room3.ColumnInfo
 
 @Entity(tableName = "users")
 data class UserEntity(
-    @PrimaryKey val userId: Int
+    @PrimaryKey val userId: Int,
+    @ColumnInfo(defaultValue = "Unknown") val name: String = "Unknown"
 )
 
 @Entity(
