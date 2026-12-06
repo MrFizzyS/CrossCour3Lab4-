@@ -9,7 +9,7 @@ import androidx.room3.ColumnInfo
 @Entity(tableName = "users")
 data class UserEntity(
     @PrimaryKey val userId: Int,
-    @ColumnInfo(defaultValue = "Unknown") val name: String = "Unknown"
+    @ColumnInfo(defaultValue = "Unknown") val displayName: String = "Unknown"
 )
 
 @Entity(
