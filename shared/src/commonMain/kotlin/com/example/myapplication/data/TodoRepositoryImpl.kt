@@ -6,10 +6,9 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class TodoRepositoryImpl(private val api: TodoApi) : TodoRepository {
 
-    override suspend fun getTodos(limit: Int, offset: Int): Result<TodoPage> =
+    override suspend fun getTodos(limit: Int, offset: Int, ownerId: Int?): Result<TodoPage> =
         try {
-            val response = api.getTodosPage(limit = limit, skip = offset)
-            Result.success(TodoPage(items = response.todos, total = response.total, offset = offset))
+            Result.success(api.getTodosPage(limit, offset, ownerId).toPage(offset))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

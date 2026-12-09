@@ -20,7 +20,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-data class HomeState(val displayName: String? = null)
+data class HomeState(val displayName: String? = null, val isAdmin: Boolean = false)
 
 sealed interface HomeEffect {
     data object NavigateToAuth : HomeEffect
@@ -86,7 +86,10 @@ class HomeViewModel(
             getProfile().fold(
                 onSuccess = { profile ->
                     _state.update {
-                        it.copy(displayName = profile.firstName.ifBlank { profile.username })
+                        it.copy(
+                            displayName = profile.firstName.ifBlank { profile.username },
+                            isAdmin = profile.isAdmin
+                        )
                     }
                 },
                 onFailure = { e ->

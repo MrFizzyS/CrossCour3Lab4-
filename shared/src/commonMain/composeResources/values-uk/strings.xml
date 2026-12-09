@@ -63,4 +63,5 @@
     <string name="saved_by_user">За користувачами</string>
     <string name="saved_empty">Поки нічого не збережено. Натисніть ☆ біля завдання</string>
     <string name="saved_at">Збережено: %1$s</string>
+    <string name="admin_hint">Адміністратор: ви бачите завдання всіх користувачів</string>
 </resources>

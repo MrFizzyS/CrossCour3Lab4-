@@ -26,10 +26,14 @@ class TodoApi(
         return response.todos
     }
 
-    /** Одна сторінка: limit це розмір сторінки, skip це зсув від початку. */
-    suspend fun getTodosPage(limit: Int, skip: Int): TodosResponse {
-        log.i { "Loading todos page: limit=$limit, skip=$skip" }
-        return client.get("https://dummyjson.com/todos") {
+    suspend fun getTodosPage(limit: Int, skip: Int, userId: Int? = null): TodosResponse {
+        log.i { "Loading todos page: limit=$limit, skip=$skip, userId=$userId" }
+        val url = if (userId == null) {
+            "https://dummyjson.com/todos"
+        } else {
+            "https://dummyjson.com/users/$userId/todos"
+        }
+        return client.get(url) {
             parameter("limit", limit)
             parameter("skip", skip)
         }.body()

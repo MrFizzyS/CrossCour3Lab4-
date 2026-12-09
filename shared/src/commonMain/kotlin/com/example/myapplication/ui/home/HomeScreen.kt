@@ -54,6 +54,7 @@ fun HomeScreen(
             displayName = state.displayName,
             selectedId = selectedId,
             savedIds = savedIds,
+            isAdmin = state.isAdmin,
             onToggleSaved = viewModel::onToggleSaved,
             darkTheme = darkTheme,
             onDarkThemeChange = onDarkThemeChange,
@@ -100,6 +101,7 @@ private fun TodoListPane(
     displayName: String?,
     selectedId: Int?,
     savedIds: Set<Int>,
+    isAdmin: Boolean,
     onToggleSaved: (Todo) -> Unit,
     darkTheme: Boolean,
     onDarkThemeChange: (Boolean) -> Unit,
@@ -136,6 +138,13 @@ private fun TodoListPane(
                 stringResource(Res.string.home_greeting, displayName),
                 style = MaterialTheme.typography.bodyLarge,
                 color = paper.ink.copy(alpha = 0.75f)
+            )
+        }
+        if (isAdmin) {
+            Text(
+                stringResource(Res.string.admin_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = paper.margin
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -193,6 +202,7 @@ private fun TodoListPane(
                                     todo = todo,
                                     selected = todo.id == selectedId,
                                     isSaved = todo.id in savedIds,
+                                    showOwner = isAdmin,
                                     onToggleSaved = { onToggleSaved(todo) },
                                     onClick = { onSelect(todo.id) },
                                     onToggle = { onToggle(todo) },

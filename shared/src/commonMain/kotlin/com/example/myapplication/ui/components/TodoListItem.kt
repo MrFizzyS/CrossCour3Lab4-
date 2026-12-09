@@ -27,6 +27,7 @@ fun TodoListItem(
     todo: Todo,
     selected: Boolean,
     isSaved: Boolean,
+    showOwner: Boolean,
     onClick: () -> Unit,
     onToggle: () -> Unit,
     onToggleSaved: () -> Unit,
@@ -90,16 +91,26 @@ fun TodoListItem(
                     if (todo.completed) Text("✓", color = paper.ink)
                 }
                 Spacer(Modifier.width(14.dp))
-                Text(
-                    todo.todo,
-                    modifier = Modifier
+                Column(
+                    Modifier
                         .weight(1f)
                         .clickable(onClick = onClick)
-                        .alpha(if (todo.completed) 0.55f else 1f),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = paper.ink,
-                    textDecoration = if (todo.completed) TextDecoration.LineThrough else null
-                )
+                        .alpha(if (todo.completed) 0.55f else 1f)
+                ) {
+                    Text(
+                        todo.todo,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = paper.ink,
+                        textDecoration = if (todo.completed) TextDecoration.LineThrough else null
+                    )
+                    if (showOwner) {
+                        Text(
+                            stringResource(Res.string.task_user, todo.userId),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = paper.ink.copy(alpha = 0.65f)
+                        )
+                    }
+                }
                 Box(
                     Modifier.size(44.dp).clickable(onClick = onToggleSaved),
                     contentAlignment = Alignment.Center

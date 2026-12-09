@@ -22,6 +22,8 @@ import com.example.myapplication.data.SavedTodoRepositoryImpl
 import com.example.myapplication.domain.SavedTodoRepository
 import com.example.myapplication.data.TodoRepositoryImpl
 import com.example.myapplication.domain.TodoRepository
+import com.example.myapplication.data.SettingsSessionStorage
+import com.example.myapplication.domain.SessionStorage
 import com.russhwolf.settings.Settings
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
@@ -40,7 +42,8 @@ val appModule = module {
     single(named("plain")) { createPlainClient() }
     single(named("auth")) { createAuthClient(get()) }
     single { AuthApi(get(named("plain")), get(named("auth"))) }
-    single<AuthRepository> { AuthRepositoryImpl(get(), get()) }
+    single<AuthRepository> { AuthRepositoryImpl(get(), get(), get()) }
+    single<SessionStorage> { SettingsSessionStorage(get()) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SaveOnboardingCompletedUseCase(get()) }
@@ -51,10 +54,10 @@ val appModule = module {
     factory { LogoutUseCase(get()) }
     factory { IsUserAuthorizedUseCase(get()) }
     factory { GetProfileUseCase(get()) }
-    factory { GetTodosPageUseCase(get()) }
-    factory { ObserveSavedTodoIdsUseCase(get()) }
-    factory { ObserveSavedTodosUseCase(get()) }
-    factory { ObserveUsersWithTodosUseCase(get()) }
+    factory { GetTodosPageUseCase(get(), get()) }
+    factory { ObserveSavedTodoIdsUseCase(get(), get()) }
+    factory { ObserveSavedTodosUseCase(get(), get()) }
+    factory { ObserveUsersWithTodosUseCase(get(), get()) }
     factory { ToggleSavedTodoUseCase(get()) }
 
     viewModel { MainViewModel(get(), get(), get()) }

@@ -35,5 +35,6 @@ data class ProfileResponse(
     val id: Int = 0,
     val username: String = "",
     val firstName: String = "",
-    val lastName: String = ""
+    val lastName: String = "",
+    val role: String = "user"
 )

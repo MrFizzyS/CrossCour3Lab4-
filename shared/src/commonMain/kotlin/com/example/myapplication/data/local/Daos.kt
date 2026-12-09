@@ -26,6 +26,10 @@ interface UserDao {
     @Transaction
     @Query("SELECT * FROM users ORDER BY userId")
     fun observeUsersWithTodos(): Flow<List<UserWithTodos>>
+
+    @Transaction
+    @Query("SELECT * FROM users WHERE userId = :userId")
+    fun observeUserWithTodos(userId: Int): Flow<List<UserWithTodos>>
 }
 
 @Dao
@@ -48,9 +52,16 @@ interface TodoDao {
     @Query("SELECT id FROM todos")
     fun observeIds(): Flow<List<Int>>
 
+    @Query("SELECT id FROM todos WHERE userId = :userId")
+    fun observeIdsByUser(userId: Int): Flow<List<Int>>
+
     @Transaction
     @Query("SELECT * FROM todos ORDER BY id")
     fun observeTodosWithMeta(): Flow<List<TodoWithMeta>>
+
+    @Transaction
+    @Query("SELECT * FROM todos WHERE userId = :userId ORDER BY id")
+    fun observeTodosWithMetaByUser(userId: Int): Flow<List<TodoWithMeta>>
 }
 
 @Dao
